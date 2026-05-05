@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmony Music Society</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────
+       DESIGN TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      --clr-primary:     #0f2744;
+      --clr-primary-mid: #1a3a5c;
+      --clr-accent:      #e8a020;
+      --clr-accent-dark: #c4871a;
+      --clr-surface:     #f8fafc;
+      --clr-surface-2:   #f1f5f9;
+      --clr-border:      #e2e8f0;
+      --clr-text:        #1e293b;
+      --clr-muted:       #64748b;
+      --clr-white:       #ffffff;
+      --clr-dark:        #0b1120;
+
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+      --radius-xl:  32px;
+
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md:  0 4px 16px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+      --shadow-lg:  0 16px 48px rgba(0,0,0,.12), 0 4px 12px rgba(0,0,0,.06);
+      --shadow-xl:  0 32px 80px rgba(0,0,0,.16);
+
+      --transition: 240ms cubic-bezier(.4,0,.2,1);
+
+      --font: 'Montserrat', sans-serif;
+
+      --container: 1140px;
+      --nav-h:     68px;
+    }
+
+    /* ─────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: var(--font);
+      color: var(--clr-text);
+      background: var(--clr-white);
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+
+    /* ─────────────────────────────────────────
+       UTILITIES
+    ───────────────────────────────────────── */
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 5vw, 40px);
+    }
+
+    .section-wrap { padding-block: clamp(48px, 8vw, 80px); }
+
+    .section-header { margin-bottom: 48px; }
+    .section-header .eyebrow {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 10px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--clr-primary);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      font-size: 1rem;
+      color: var(--clr-muted);
+      max-width: 56ch;
+    }
+    .section-header .accent-bar {
+      width: 48px; height: 4px;
+      background: var(--clr-accent);
+      border-radius: 2px;
+      margin-top: 16px;
+    }
+
+    /* ─────────────────────────────────────────
+       BUTTONS
+    ───────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      font-weight: 700;
+      font-family: var(--font);
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn--primary {
+      background: var(--clr-accent);
+      color: var(--clr-white);
+    }
+    .btn--primary:hover {
+      background: var(--clr-accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,160,32,.35);
+    }
+    .btn--outline {
+      background: transparent;
+      border-color: var(--clr-white);
+      color: var(--clr-white);
+    }
+    .btn--outline:hover {
+      background: var(--clr-white);
+      color: var(--clr-primary);
+    }
+    .btn--ghost {
+      background: var(--clr-surface-2);
+      color: var(--clr-primary);
+    }
+    .btn--ghost:hover { background: var(--clr-border); }
+    .btn--sm { padding: 7px 16px; font-size: .8rem; }
+
+    /* ─────────────────────────────────────────
+       TAGS / BADGES
+    ───────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .badge--green  { background: #dcfce7; color: #15803d; }
+    .badge--blue   { background: #dbeafe; color: #1d4ed8; }
+    .badge--amber  { background: #fef3c7; color: #b45309; }
+
+    /* ─────────────────────────────────────────
+       HEADER / BANNER
+    ───────────────────────────────────────── */
+    .site-header {
+      background: linear-gradient(135deg, var(--clr-primary) 0%, #1e4a7a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-block: 28px;
+    }
+    .site-logo {
+      flex-shrink: 0;
+      width: 60px; height: 60px;
+      background: var(--clr-accent);
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--clr-white);
+      box-shadow: 0 8px 24px rgba(232,160,32,.4);
+    }
+    .site-brand h1 {
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 900;
+      color: var(--clr-white);
+      letter-spacing: -.5px;
+      line-height: 1.1;
+    }
+    .site-brand p {
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+      margin-top: 3px;
+    }
+
+    /* ─────────────────────────────────────────
+       NAVIGATION
+    ───────────────────────────────────────── */
+    .site-nav {
+      background: var(--clr-white);
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      box-shadow: 0 1px 0 var(--clr-border), var(--shadow-sm);
+      border-bottom: 3px solid var(--clr-accent);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      height: var(--nav-h);
+      gap: 2px;
+    }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 18px;
+      height: var(--nav-h);
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--clr-muted);
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+    .nav-link svg { width: 12px; opacity: .6; transition: transform var(--transition); }
+    .nav-item:hover .nav-link svg,
+    .nav-item.is-active .nav-link svg { transform: rotate(180deg); }
+    .nav-link:hover,
+    .nav-item.is-active .nav-link {
+      color: var(--clr-primary);
+    }
+    .nav-item.is-active .nav-link {
+      color: var(--clr-accent);
+      box-shadow: inset 0 -3px 0 var(--clr-accent);
+    }
+
+    /* dropdown */
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      min-width: 210px;
+      background: var(--clr-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--clr-border);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 100;
+      overflow: hidden;
+    }
+    .nav-item:hover .nav-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .nav-dropdown a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 18px;
+      font-size: .855rem;
+      font-weight: 500;
+      color: var(--clr-text);
+      border-bottom: 1px solid var(--clr-surface-2);
+      transition: background var(--transition), color var(--transition), padding var(--transition);
+    }
+    .nav-dropdown a:last-child { border-bottom: none; }
+    .nav-dropdown a:hover {
+      background: var(--clr-surface);
+      color: var(--clr-accent);
+      padding-left: 24px;
+    }
+
+    /* nested */
+    .nav-sub { position: relative; }
+    .nav-sub-dropdown {
+      position: absolute;
+      top: 0; left: 100%;
+      min-width: 190px;
+      background: var(--clr-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--clr-border);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(8px);
+      transition: opacity var(--transition), transform var(--transition);
+      overflow: hidden;
+    }
+    .nav-sub:hover .nav-sub-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    /* hamburger */
+    .nav-hamburger {
+      display: none;
+      margin-left: auto;
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--clr-surface-2);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .nav-hamburger span {
+      width: 20px; height: 2px;
+      background: var(--clr-primary);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .nav-hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.is-open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* mobile nav */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      background: var(--clr-white);
+      border-top: 1px solid var(--clr-border);
+      padding: 12px 0 20px;
+    }
+    .nav-mobile.is-open { display: flex; }
+    .nav-mobile a {
+      padding: 11px clamp(16px, 5vw, 40px);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--clr-text);
+      border-bottom: 1px solid var(--clr-surface-2);
+      transition: background var(--transition);
+    }
+    .nav-mobile a:hover { background: var(--clr-surface); }
+    .nav-mobile a.indent { padding-left: calc(clamp(16px, 5vw, 40px) + 20px); font-weight: 500; color: var(--clr-muted); }
+
+    /* ─────────────────────────────────────────
+       SECTIONS (SPA routing)
+    ───────────────────────────────────────── */
+    .page { display: none; }
+    .page.is-active { display: block; animation: fadeIn .35s ease both; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .hero {
+      position: relative;
+      background: linear-gradient(140deg, var(--clr-primary) 0%, #1e4a7a 50%, #0b2038 100%);
+      color: var(--clr-white);
+      overflow: hidden;
+      min-height: clamp(380px, 55vw, 560px);
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(232,160,32,.15) 0%, transparent 70%);
+    }
+    .hero-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-shapes span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+    .hero-shapes span:nth-child(1) { width: 500px; height: 500px; top: -150px; right: -100px; }
+    .hero-shapes span:nth-child(2) { width: 300px; height: 300px; bottom: -80px; left: 10%; }
+    .hero-shapes span:nth-child(3) { width: 180px; height: 180px; top: 20%; left: 40%; }
+
+    .hero-content {
+      position: relative;
+      padding-block: clamp(48px, 8vw, 96px);
+      max-width: 640px;
+    }
+    .hero-content .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 16px;
+    }
+    .hero-content .eyebrow::before {
+      content: '';
+      width: 24px; height: 2px;
+      background: var(--clr-accent);
+    }
+    .hero-content h2 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -.5px;
+    }
+    .hero-content h2 em {
+      font-style: normal;
+      color: var(--clr-accent);
+    }
+    .hero-content p {
+      font-size: clamp(.95rem, 1.5vw, 1.1rem);
+      opacity: .8;
+      max-width: 50ch;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* stats strip */
+    .stats-strip {
+      background: var(--clr-primary);
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .stats-strip .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0;
+    }
+    .stat-item {
+      padding: 28px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.08);
+      color: var(--clr-white);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item strong {
+      display: block;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: var(--clr-accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-item span { font-size: .8rem; opacity: .65; letter-spacing: .04em; text-transform: uppercase; }
+
+    /* ─────────────────────────────────────────
+       CARDS
+    ───────────────────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--clr-white);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-thumb {
+      height: 188px;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.25) 0%, transparent 50%);
+    }
+    .card-body { padding: 22px; }
+    .card-body .meta {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--clr-accent);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+    }
+    .card-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .card-body p { font-size: .875rem; color: var(--clr-muted); line-height: 1.65; }
+
+    /* feature cards (Home) */
+    .feature-card {
+      display: flex;
+      gap: 20px;
+      padding: 28px;
+      background: var(--clr-white);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .feature-icon {
+      flex-shrink: 0;
+      width: 52px; height: 52px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+    }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--clr-primary); }
+    .feature-card p  { font-size: .875rem; color: var(--clr-muted); line-height: 1.6; }
+
+    /* ─────────────────────────────────────────
+       TABLE
+    ───────────────────────────────────────── */
+    .tbl-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--clr-border); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    thead th {
+      background: var(--clr-primary);
+      color: var(--clr-white);
+      padding: 14px 18px;
+      text-align: left;
+      font-weight: 600;
+      font-size: .8rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    thead th:first-child { border-radius: var(--radius-md) 0 0 0; }
+    thead th:last-child  { border-radius: 0 var(--radius-md) 0 0; }
+    tbody td {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--clr-border);
+      color: var(--clr-text);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--clr-surface); }
+    tbody tr:nth-child(even) td { background: var(--clr-surface-2); }
+    tbody tr:nth-child(even):hover td { background: var(--clr-surface); }
+
+    /* ─────────────────────────────────────────
+       TEAM / PEOPLE
+    ───────────────────────────────────────── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+      gap: 20px;
+    }
+    .team-card {
+      text-align: center;
+      padding: 32px 20px 24px;
+      background: var(--clr-white);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--clr-white);
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    }
+    .team-card h4 { font-weight: 700; font-size: 1rem; color: var(--clr-primary); margin-bottom: 4px; }
+    .team-card p  { font-size: .8rem; color: var(--clr-muted); }
+
+    /* ─────────────────────────────────────────
+       YOUTUBE / MEDIA
+    ───────────────────────────────────────── */
+    .media-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .media-layout { grid-template-columns: 1fr; } }
+
+    .yt-player {
+      aspect-ratio: 16/9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .yt-player iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .media-info h3 { font-size: 1.3rem; font-weight: 800; color: var(--clr-primary); margin-bottom: 12px; }
+    .media-info p  { font-size: .9rem; color: var(--clr-muted); line-height: 1.75; margin-bottom: 20px; }
+
+    /* gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .gallery-item {
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      font-size: 2.25rem;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: var(--shadow-md); }
+
+    /* ─────────────────────────────────────────
+       CONTACT
+    ───────────────────────────────────────── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .contact-layout { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--clr-text);
+      margin-bottom: 6px;
+      letter-spacing: .02em;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      font-family: var(--font);
+      color: var(--clr-text);
+      background: var(--clr-white);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--clr-accent);
+      box-shadow: 0 0 0 3px rgba(232,160,32,.15);
+    }
+    .form-group textarea { height: 130px; resize: vertical; }
+
+    .contact-info-card {
+      background: linear-gradient(135deg, var(--clr-primary) 0%, #1e4a7a 100%);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      color: var(--clr-white);
+    }
+    .contact-info-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 24px; }
+    .contact-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .contact-row-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,.1);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .contact-row-text strong { display: block; font-size: .8rem; opacity: .6; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+    .contact-row-text span  { font-size: .9rem; opacity: .9; }
+
+    .social-row { display: flex; gap: 10px; margin-top: 28px; }
+    .social-pill {
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--clr-white);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .social-pill:hover { opacity: .85; transform: translateY(-2px); }
+    .social-pill.fb { background: #1877f2; }
+    .social-pill.yt { background: #ff0000; }
+    .social-pill.ig { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366); }
+
+    /* ─────────────────────────────────────────
+       NEWSPAPER
+    ───────────────────────────────────────── */
+    .paper-card {
+      background: var(--clr-white);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition);
+    }
+    .paper-card:hover { box-shadow: var(--shadow-md); }
+    .paper-card-header {
+      background: linear-gradient(135deg, var(--clr-primary), #1e4a7a);
+      color: var(--clr-white);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .paper-card-header h3 { font-size: 1rem; font-weight: 700; }
+    .paper-card-body { padding: 24px; }
+    .paper-card-body p { font-size: .9rem; color: var(--clr-muted); line-height: 1.7; margin-bottom: 20px; }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    .site-footer {
+      background: var(--clr-dark);
+      color: var(--clr-white);
+      margin-top: 0;
+    }
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-block: 64px;
+    }
+    @media (max-width: 700px) { .footer-main { grid-template-columns: 1fr; gap: 32px; } }
+
+    .footer-brand .logo { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .footer-brand .logo-box {
+      width: 44px; height: 44px;
+      background: var(--clr-accent);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+    .footer-brand .logo h3 { font-size: 1.1rem; font-weight: 800; }
+    .footer-brand p { font-size: .85rem; opacity: .55; line-height: 1.7; max-width: 32ch; }
+
+    .footer-col h4 {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: .875rem;
+      opacity: .6;
+      margin-bottom: 10px;
+      transition: opacity var(--transition);
+    }
+    .footer-col a:hover { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding-block: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8rem;
+      opacity: .45;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ─────────────────────────────────────────
+       ABOUT PAGE – two-column intro
+    ───────────────────────────────────────── */
+    .about-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 768px) { .about-intro { grid-template-columns: 1fr; } }
+    .about-intro p { font-size: .95rem; line-height: 1.85; color: var(--clr-muted); }
+    .about-intro p + p { margin-top: 16px; }
+    .values-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .values-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--clr-surface);
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--clr-accent);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--clr-primary);
+    }
+
+    /* ─────────────────────────────────────────
+       MISSION QUOTE
+    ───────────────────────────────────────── */
+    .mission-quote {
+      background: linear-gradient(135deg, var(--clr-primary), #1e4a7a);
+      border-radius: var(--radius-lg);
+      padding: clamp(32px, 6vw, 64px);
+      color: var(--clr-white);
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-quote::before {
+      content: '"';
+      position: absolute;
+      top: -20px; left: 20px;
+      font-size: 12rem;
+      font-weight: 900;
+      opacity: .06;
+      line-height: 1;
+    }
+    .mission-quote blockquote {
+      position: relative;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.5;
+      max-width: 68ch;
+      margin-bottom: 20px;
+    }
+    .mission-quote cite { font-size: .85rem; opacity: .65; font-style: normal; }
+
+    /* ─────────────────────────────────────────
+       EVENTS PAGE
+    ───────────────────────────────────────── */
+    .event-card {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 24px;
+      background: var(--clr-white);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .event-card:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+    .event-date {
+      width: 60px;
+      text-align: center;
+      background: var(--clr-accent);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      color: var(--clr-white);
+    }
+    .event-date .day   { display: block; font-size: 1.6rem; font-weight: 900; line-height: 1; }
+    .event-date .month { display: block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+    .event-info h3 { font-size: 1rem; font-weight: 700; color: var(--clr-primary); margin-bottom: 4px; }
+    .event-info p  { font-size: .85rem; color: var(--clr-muted); }
+    @media (max-width: 560px) {
+      .event-card { grid-template-columns: auto 1fr; }
+      .event-card .btn { grid-column: 1 / -1; }
+    }
+
+    /* ─────────────────────────────────────────
+       LISTENING — TRACK LIST
+    ───────────────────────────────────────── */
+    .track-item {
+      display: grid;
+      grid-template-columns: 36px 1fr auto auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+      cursor: pointer;
+    }
+    .track-item:hover { background: var(--clr-surface); }
+    .track-num {
+      width: 36px; height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--clr-surface-2);
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--clr-muted);
+      transition: background var(--transition);
+    }
+    .track-item:hover .track-num { background: var(--clr-accent); color: var(--clr-white); }
+    .track-name { font-weight: 600; font-size: .9rem; color: var(--clr-primary); }
+    .track-artist { font-size: .8rem; color: var(--clr-muted); }
+    .track-dur { font-size: .8rem; color: var(--clr-muted); font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) { .track-item { grid-template-columns: 36px 1fr auto; } .track-artist { display: none; } }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE BREAKPOINTS
+    ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-inner > .nav-item { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     SITE HEADER
+════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="site-logo" aria-hidden="true">H</div>
+      <div class="site-brand">
+        <h1>Harmony Music Society</h1>
+        <p>Connecting music lovers since 2010</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════ -->
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-inner">
+
+      <div class="nav-item is-active" data-page="home">
+        <a href="#" class="nav-link">Home</a>
+      </div>
+
+      <div class="nav-item" data-page="about">
+        <a href="#" class="nav-link">
+          About Us
+          <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-sub">
+            <a href="#" data-page="mission">Mission ›</a>
+            <div class="nav-sub-dropdown">
+              <a href="#" data-page="leadership">Leadership</a>
+              <a href="#" data-page="board">Board of Directors</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item" data-page="events">
+        <a href="#" class="nav-link">
+          Events
+          <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <a href="#" data-page="coming">Coming Events</a>
+        </div>
+      </div>
+
+      <div class="nav-item" data-page="media">
+        <a href="#" class="nav-link">
+          Media
+          <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-sub">
+            <a href="#" data-page="newmusic">New Music ›</a>
+            <div class="nav-sub-dropdown">
+              <a href="#" data-page="concerts">Concerts</a>
+              <a href="#" data-page="listening">Listening</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item" data-page="newspaper">
+        <a href="#" class="nav-link">
+          Newspaper
+          <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <a href="#" data-page="current">Current Issue</a>
+          <a href="#" data-page="past">Past Issues</a>
+        </div>
+      </div>
+
+      <div class="nav-item" data-page="contact">
+        <a href="#" class="nav-link">Contact</a>
+      </div>
+
+      <button class="nav-hamburger" aria-label="Toggle menu" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav -->
+  <div class="nav-mobile" id="mobileNav">
+    <a href="#" data-page="home">Home</a>
+    <a href="#" data-page="about">About Us</a>
+    <a href="#" data-page="mission" class="indent">↳ Mission</a>
+    <a href="#" data-page="leadership" class="indent">↳ Leadership</a>
+    <a href="#" data-page="board" class="indent">↳ Board of Directors</a>
+    <a href="#" data-page="events">Events</a>
+    <a href="#" data-page="coming" class="indent">↳ Coming Events</a>
+    <a href="#" data-page="media">Media</a>
+    <a href="#" data-page="newmusic" class="indent">↳ New Music</a>
+    <a href="#" data-page="concerts" class="indent">↳ Concerts</a>
+    <a href="#" data-page="listening" class="indent">↳ Listening</a>
+    <a href="#" data-page="newspaper">Newspaper</a>
+    <a href="#" data-page="current" class="indent">↳ Current Issue</a>
+    <a href="#" data-page="past" class="indent">↳ Past Issues</a>
+    <a href="#" data-page="contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     PAGES
+════════════════════════════════════════ -->
+
+<!-- ── HOME ── -->
+<main id="home" class="page is-active">
+
+  <section class="hero">
+    <div class="hero-shapes">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">IT for Business — Lecture 7</span>
+        <h2>Where Music <em>Meets</em> Community</h2>
+        <p>Celebrating the art of music through live concerts, education, and an ever-growing community of passionate listeners.</p>
+        <div class="hero-actions">
+          <button class="btn btn--primary" data-page="events">Explore Events</button>
+          <button class="btn btn--outline" data-page="media">Watch Media</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stat-item"><strong>4,500+</strong><span>Members</span></div>
+      <div class="stat-item"><strong>15 yrs</strong><span>Experience</span></div>
+      <div class="stat-item"><strong>200+</strong><span>Concerts</span></div>
+      <div class="stat-item"><strong>53</strong><span>Issues Published</span></div>
+    </div>
+  </div>
+
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">What We Offer</span>
+        <h2>Everything for the Music Lover</h2>
+        <p>From live performances to deep-dive publications — we have you covered.</p>
+        <div class="accent-bar"></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#eff6ff">🎵</div>
+          <div>
+            <h3>Live Concerts</h3>
+            <p>Breathtaking performances from world-class musicians in intimate venues across the city.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#fefce8">🎶</div>
+          <div>
+            <h3>New Music Releases</h3>
+            <p>Fresh tracks and albums curated by our editorial team every week — never miss a drop.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#f0fdf4">📰</div>
+          <div>
+            <h3>Music Newspaper</h3>
+            <p>Monthly publication covering industry news, artist interviews, and concert reviews.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap" style="background:var(--clr-surface-2)">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Upcoming</span>
+        <h2>Don't Miss Our Next Events</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="event-card">
+          <div class="event-date"><span class="day">15</span><span class="month">Jun</span></div>
+          <div class="event-info"><h3>Summer Rock Festival</h3><p>📍 Central Park Amphitheatre</p></div>
+          <button class="btn btn--primary btn--sm" data-page="coming">Book</button>
+        </div>
+        <div class="event-card">
+          <div class="event-date"><span class="day">22</span><span class="month">Jun</span></div>
+          <div class="event-info"><h3>Classical Piano Evening</h3><p>📍 Grand Hall, City Arts Center</p></div>
+          <button class="btn btn--primary btn--sm" data-page="coming">Book</button>
+        </div>
+        <div class="event-card">
+          <div class="event-date"><span class="day">05</span><span class="month">Jul</span></div>
+          <div class="event-info"><h3>Jazz Night</h3><p>📍 Riverside Lounge</p></div>
+          <button class="btn btn--primary btn--sm" data-page="coming">Book</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── ABOUT US ── -->
+<main id="about" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Who We Are</span>
+        <h2>About Harmony Music Society</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="about-intro">
+        <div>
+          <p>Harmony Music Society was founded in 2010 with a simple mission: make great music accessible to everyone. Over 15 years we have grown from a small community choir into a full-scale organisation running concerts, publications, and education programmes nationwide.</p>
+          <p style="margin-top:16px">Today we are proud to be home to over 4,500 members, a monthly newspaper, and one of the most vibrant live-music calendars in the country.</p>
+        </div>
+        <ul class="values-list">
+          <li>🎵 &nbsp; Accessibility — music for everyone</li>
+          <li>🤝 &nbsp; Community — united by a shared love</li>
+          <li>🌟 &nbsp; Excellence — world-class performances</li>
+          <li>📖 &nbsp; Education — nurturing the next generation</li>
+        </ul>
+      </div>
+
+      <div class="section-header" style="margin-top:32px">
+        <span class="eyebrow">History</span>
+        <h2>Our Milestones</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Year</th><th>Milestone</th><th>Members</th></tr></thead>
+          <tbody>
+            <tr><td>2010</td><td>Founded in the city center</td><td>12</td></tr>
+            <tr><td>2013</td><td>First annual concert series launched</td><td>85</td></tr>
+            <tr><td>2016</td><td>Monthly newspaper goes live</td><td>320</td></tr>
+            <tr><td>2020</td><td>Expanded fully online during the pandemic</td><td>1,200</td></tr>
+            <tr><td>2024</td><td>Opened national chapter</td><td>4,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── MISSION ── -->
+<main id="mission" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Purpose</span>
+        <h2>Our Mission</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="mission-quote">
+        <blockquote>To inspire, educate, and unite communities through the universal language of music — making world-class performances and music education available to every person, regardless of background.</blockquote>
+        <cite>— Harmony Music Society, founding charter 2010</cite>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── LEADERSHIP ── -->
+<main id="leadership" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">The Team</span>
+        <h2>Leadership</h2>
+        <p>Meet the people driving our vision forward every day.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar" style="background:linear-gradient(135deg,#0f2744,#1e4a7a)">A</div>
+          <h4>Alice Morgan</h4><p>Executive Director</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">B</div>
+          <h4>Ben Carter</h4><p>Head of Programming</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar" style="background:linear-gradient(135deg,#065f46,#10b981)">C</div>
+          <h4>Clara Lin</h4><p>Marketing Director</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── BOARD ── -->
+<main id="board" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Governance</span>
+        <h2>Board of Directors</h2>
+        <p>Our governing body and strategic advisors.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="team-grid">
+        <div class="team-card"><div class="avatar" style="background:linear-gradient(135deg,#b45309,#f59e0b)">D</div><h4>David Park</h4><p>Chairman</p></div>
+        <div class="team-card"><div class="avatar" style="background:linear-gradient(135deg,#9f1239,#f43f5e)">E</div><h4>Elena Ross</h4><p>Vice-Chair</p></div>
+        <div class="team-card"><div class="avatar" style="background:linear-gradient(135deg,#1e40af,#3b82f6)">F</div><h4>Frank Yuen</h4><p>Treasurer</p></div>
+        <div class="team-card"><div class="avatar" style="background:linear-gradient(135deg,#065f46,#10b981)">G</div><h4>Grace Kim</h4><p>Secretary</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── EVENTS ── -->
+<main id="events" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">What's On</span>
+        <h2>Events</h2>
+        <p>All upcoming and past events at a glance.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0f2744,#2563a8)">🎸</div>
+          <div class="card-body">
+            <p class="meta">15 June 2026</p>
+            <h3>Summer Rock Festival</h3>
+            <p>Central Park Amphitheatre — an unforgettable outdoor evening under the stars.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">🎹</div>
+          <div class="card-body">
+            <p class="meta">22 June 2026</p>
+            <h3>Classical Piano Evening</h3>
+            <p>Grand Hall, City Arts Center — an intimate evening of Chopin and Beethoven.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#064e3b,#10b981)">🎷</div>
+          <div class="card-body">
+            <p class="meta">5 July 2026</p>
+            <h3>Jazz Night</h3>
+            <p>Riverside Lounge — smooth jazz, craft cocktails, and the best musicians in town.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── COMING EVENTS ── -->
+<main id="coming" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Calendar</span>
+        <h2>Coming Events</h2>
+        <p>Secure your tickets before they sell out.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="event-card">
+          <div class="event-date"><span class="day">15</span><span class="month">Jun</span></div>
+          <div class="event-info"><h3>Summer Rock Festival</h3><p>📍 Central Park &nbsp;·&nbsp; Outdoor</p></div>
+          <button class="btn btn--primary btn--sm">Book Tickets</button>
+        </div>
+        <div class="event-card">
+          <div class="event-date"><span class="day">22</span><span class="month">Jun</span></div>
+          <div class="event-info"><h3>Classical Piano Evening</h3><p>📍 City Arts Center &nbsp;·&nbsp; Indoor</p></div>
+          <button class="btn btn--primary btn--sm">Book Tickets</button>
+        </div>
+        <div class="event-card">
+          <div class="event-date"><span class="day">05</span><span class="month">Jul</span></div>
+          <div class="event-info"><h3>Jazz Night</h3><p>📍 Riverside Lounge &nbsp;·&nbsp; Indoor</p></div>
+          <button class="btn btn--primary btn--sm">Book Tickets</button>
+        </div>
+        <div class="event-card">
+          <div class="event-date"><span class="day">20</span><span class="month">Jul</span></div>
+          <div class="event-info"><h3>Youth Choir Workshop</h3><p>📍 Community Hall &nbsp;·&nbsp; Ages 10–18</p></div>
+          <button class="btn btn--primary btn--sm">Book Tickets</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── MEDIA ── -->
+<main id="media" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Videos & Photos</span>
+        <h2>Media</h2>
+        <p>Recordings, highlights, and galleries from our events.</p>
+        <div class="accent-bar"></div>
+      </div>
+
+      <div class="media-layout">
+        <div class="yt-player">
+          <iframe
+            src="https://www.youtube.com/embed/dWeV232T3Tw?si=3JrT-Jdbryf9C7WQ"
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="media-info">
+          <h3>Campus Chaos — Latest Video</h3>
+          <p>Watch the latest from the Campus Chaos YouTube channel — subscribe for more music, events, and behind-the-scenes content from our community.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="https://www.youtube.com/@campuschaosss" target="_blank" rel="noopener" class="social-pill yt">▶ Visit Channel</a>
+            <button class="btn btn--ghost btn--sm">Share</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:56px">
+        <span class="eyebrow">Gallery</span>
+        <h2>Photo Gallery</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="gallery">
+        <div class="gallery-item" style="background:linear-gradient(135deg,#0f2744,#2563a8)">📸</div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">🎤</div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#064e3b,#10b981)">🎻</div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#78350f,#f59e0b)">🥁</div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#9f1239,#f43f5e)">🎺</div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#1e3a5f,#0ea5e9)">🎷</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── NEW MUSIC ── -->
+<main id="newmusic" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Fresh Releases</span>
+        <h2>New Music</h2>
+        <p>Curated picks from our editorial team — updated weekly.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0f172a,#1e40af)">🎵</div>
+          <div class="card-body">
+            <p class="meta">April 2026</p>
+            <h3>"Echoes" — The Blue Quartet</h3>
+            <p>A hauntingly beautiful blend of jazz and classical composition. A must-listen.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#78350f,#d97706)">🎸</div>
+          <div class="card-body">
+            <p class="meta">March 2026</p>
+            <h3>"Desert Road" — Luna Smith</h3>
+            <p>Indie folk at its finest — raw emotion, acoustic guitars, and heartfelt lyrics.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">🎹</div>
+          <div class="card-body">
+            <p class="meta">February 2026</p>
+            <h3>"Stillness" — Aiko Tanaka</h3>
+            <p>A meditative solo piano album that redefines what silence can sound like.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── CONCERTS ── -->
+<main id="concerts" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Recordings</span>
+        <h2>Concerts</h2>
+        <p>Full recordings and reviews from past performances.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="media-layout">
+        <div class="yt-player">
+          <iframe
+            src="https://www.youtube.com/embed/dWeV232T3Tw?si=3JrT-Jdbryf9C7WQ"
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="media-info">
+          <h3>Campus Chaos — Live Concert</h3>
+          <p>Full concert recording featuring incredible acts and special appearances. Watch on the Campus Chaos YouTube channel and subscribe for more live music content.</p>
+          <a href="https://www.youtube.com/@campuschaosss" target="_blank" rel="noopener" class="social-pill yt">▶ Watch on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── LISTENING ── -->
+<main id="listening" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Playlist</span>
+        <h2>Listening</h2>
+        <p>Curated audio picks from our editors.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div style="border:1px solid var(--clr-border);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm)">
+        <div class="track-item"><div class="track-num">1</div><div><div class="track-name">Moonlight Sonata</div><div class="track-artist">Beethoven</div></div><div class="track-artist">Classical</div><div class="track-dur">5:27</div></div>
+        <div class="track-item" style="border-top:1px solid var(--clr-border)"><div class="track-num">2</div><div><div class="track-name">Take Five</div><div class="track-artist">Dave Brubeck</div></div><div class="track-artist">Jazz</div><div class="track-dur">5:23</div></div>
+        <div class="track-item" style="border-top:1px solid var(--clr-border)"><div class="track-num">3</div><div><div class="track-name">Clair de Lune</div><div class="track-artist">Debussy</div></div><div class="track-artist">Classical</div><div class="track-dur">4:52</div></div>
+        <div class="track-item" style="border-top:1px solid var(--clr-border)"><div class="track-num">4</div><div><div class="track-name">Bohemian Rhapsody</div><div class="track-artist">Queen</div></div><div class="track-artist">Rock</div><div class="track-dur">5:55</div></div>
+        <div class="track-item" style="border-top:1px solid var(--clr-border)"><div class="track-num">5</div><div><div class="track-name">Stairway to Heaven</div><div class="track-artist">Led Zeppelin</div></div><div class="track-artist">Rock</div><div class="track-dur">8:02</div></div>
+        <div class="track-item" style="border-top:1px solid var(--clr-border)"><div class="track-num">6</div><div><div class="track-name">So What</div><div class="track-artist">Miles Davis</div></div><div class="track-artist">Jazz</div><div class="track-dur">9:22</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── NEWSPAPER ── -->
+<main id="newspaper" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Publication</span>
+        <h2>Newspaper</h2>
+        <p>Our monthly music journal — in print since 2016.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
+        <div class="paper-card">
+          <div class="paper-card-header">
+            <h3>Current Issue — May 2026</h3>
+            <span class="badge badge--green">NEW</span>
+          </div>
+          <div class="paper-card-body">
+            <p>This month: the resurgence of vinyl, a Grammy interview, and 10 must-see summer concerts. Also inside — music streaming royalties explained.</p>
+            <button class="btn btn--primary btn--sm" data-page="current">Read Now</button>
+          </div>
+        </div>
+        <div class="paper-card">
+          <div class="paper-card-header"><h3>Past Issues Archive</h3><span class="badge badge--blue">53 Issues</span></div>
+          <div class="paper-card-body">
+            <p>Browse every issue we have ever published — dating back to our very first edition in October 2016.</p>
+            <button class="btn btn--ghost btn--sm" data-page="past">View Archive</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── CURRENT ISSUE ── -->
+<main id="current" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">May 2026</span>
+        <h2>Current Issue</h2>
+        <p>The latest edition of the Harmony Music Review.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0f2744,#2563a8)">📻</div>
+          <div class="card-body"><p class="meta">Feature</p><h3>Vinyl is Back</h3><p>How analog audio is winning over a brand-new generation of listeners raised on Spotify.</p></div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#064e3b,#10b981)">🎙</div>
+          <div class="card-body"><p class="meta">Interview</p><h3>Kai Rivers</h3><p>The Grammy winner on creativity, burnout, and what comes next on the road to album three.</p></div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#78350f,#f59e0b)">💰</div>
+          <div class="card-body"><p class="meta">Analysis</p><h3>Streaming Royalties Explained</h3><p>How much do independent artists really earn, and what can they do to take back control?</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── PAST ISSUES ── -->
+<main id="past" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Archive</span>
+        <h2>Past Issues</h2>
+        <p>Browse every edition in our archive.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Issue</th><th>Date</th><th>Headline</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge--blue">#52</span></td><td>April 2026</td><td>The Rise of AI in Music Production</td><td><a href="#" style="color:var(--clr-accent);font-weight:600;font-size:.85rem">Read →</a></td></tr>
+            <tr><td><span class="badge badge--blue">#51</span></td><td>March 2026</td><td>Jazz is Having a Moment</td><td><a href="#" style="color:var(--clr-accent);font-weight:600;font-size:.85rem">Read →</a></td></tr>
+            <tr><td><span class="badge badge--blue">#50</span></td><td>February 2026</td><td>50 Years of Hip-Hop</td><td><a href="#" style="color:var(--clr-accent);font-weight:600;font-size:.85rem">Read →</a></td></tr>
+            <tr><td><span class="badge badge--blue">#49</span></td><td>January 2026</td><td>The New Wave of Classical</td><td><a href="#" style="color:var(--clr-accent);font-weight:600;font-size:.85rem">Read →</a></td></tr>
+            <tr><td><span class="badge badge--blue">#48</span></td><td>December 2025</td><td>Year in Music: 2025 Review</td><td><a href="#" style="color:var(--clr-accent);font-weight:600;font-size:.85rem">Read →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── CONTACT ── -->
+<main id="contact" class="page">
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Get in Touch</span>
+        <h2>Contact Us</h2>
+        <p>We'd love to hear from you.</p>
+        <div class="accent-bar"></div>
+      </div>
+
+      <div class="contact-layout">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input id="subject" type="text" placeholder="How can we help?" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center">Send Message →</button>
+        </form>
+
+        <div class="contact-info-card">
+          <h3>Contact Information</h3>
+          <div class="contact-row">
+            <div class="contact-row-icon">📍</div>
+            <div class="contact-row-text"><strong>Address</strong><span>123 Harmony Lane, City Arts Quarter<br>Tashkent, 100000</span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-icon">📞</div>
+            <div class="contact-row-text"><strong>Phone</strong><span>+998 90 000 00 00</span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-icon">✉️</div>
+            <div class="contact-row-text"><strong>Email</strong><span>info@harmonymusic.org</span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-icon">🕐</div>
+            <div class="contact-row-text"><strong>Office Hours</strong><span>Mon – Fri: 9:00 – 18:00</span></div>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-pill fb">Facebook</a>
+            <a href="#" class="social-pill yt">YouTube</a>
+            <a href="#" class="social-pill ig">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-box">H</div>
+          <h3>Harmony Music Society</h3>
+        </div>
+        <p>Celebrating the art of music through concerts, education, and an ever-growing community of passionate listeners since 2010.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="about">About Us</a>
+        <a href="#" data-page="events">Events</a>
+        <a href="#" data-page="media">Media</a>
+        <a href="#" data-page="contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Publications</h4>
+        <a href="#" data-page="newspaper">Newspaper</a>
+        <a href="#" data-page="current">Current Issue</a>
+        <a href="#" data-page="past">Archive</a>
+        <a href="#" data-page="newmusic">New Music</a>
+        <a href="#" data-page="listening">Playlists</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Harmony Music Society. All rights reserved.</span>
+      <span>Built following Google Sites principles — IT for Business, Lecture 7</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+  (() => {
+    /* ── Router ── */
+    const pages   = document.querySelectorAll('.page');
+    const navItems = document.querySelectorAll('.nav-item[data-page]');
+
+    function navigate(pageId) {
+      pages.forEach(p => p.classList.remove('is-active'));
+      navItems.forEach(n => n.classList.remove('is-active'));
+
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('is-active');
+
+      const navItem = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+      if (navItem) navItem.classList.add('is-active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // close mobile nav
+      mobileNav.classList.remove('is-open');
+      hamburger.classList.remove('is-open');
+    }
+
+    /* delegate all [data-page] clicks */
+    document.addEventListener('click', e => {
+      const trigger = e.target.closest('[data-page]');
+      if (!trigger) return;
+      e.preventDefault();
+      navigate(trigger.dataset.page);
+    });
+
+    /* ── Hamburger ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('is-open');
+      mobileNav.classList.toggle('is-open');
+    });
+
+    /* ── Contact form ── */
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('[type=submit]');
+      btn.textContent = 'Sent! ✓';
+      btn.style.background = '#15803d';
+      setTimeout(() => {
+        btn.textContent = 'Send Message →';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    });
+
+    /* ── Scroll-reveal ── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    function revealInit(root = document) {
+      root.querySelectorAll('.card, .feature-card, .event-card, .team-card, .paper-card, .track-item').forEach(el => {
+        el.style.cssText += 'opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease';
+        observer.observe(el);
+      });
+    }
+    revealInit();
+
+    /* re-init on page switch so newly visible cards animate */
+    const pageObserver = new MutationObserver(mutations => {
+      mutations.forEach(m => {
+        if (m.target.classList.contains('is-active')) revealInit(m.target);
+      });
+    });
+    pages.forEach(p => pageObserver.observe(p, { attributes: true, attributeFilter: ['class'] }));
+  })();
+</script>
+</body>
+</html>
